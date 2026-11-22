@@ -9,7 +9,7 @@ Severity: high
 Approved by: PENDING — release-security environment reviewer
 Approval date: PENDING
 Expires: 2026-12-17
-Tracking issue: PENDING — create a remediation issue before activation
+Tracking issue: https://github.com/a-namoura/remittance-system/issues/38
 Mitigation: Keep Hardhat in isolated development/CI jobs; do not expose its JSON-RPC server to untrusted networks or accept untrusted Hardhat configuration or validation inputs. Install the toolchain only from the committed lockfile. Reassess upstream weekly and remove the exception as soon as a compatible patched dependency is available.
 
 ## Evidence and scope
