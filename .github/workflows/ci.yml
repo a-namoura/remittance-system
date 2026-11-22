@@ -24,6 +24,7 @@ jobs:
           node-version-file: .nvmrc
       - run: node .github/scripts/check-production-config.mjs
       - run: node .github/scripts/check-security-exceptions.mjs
+      - run: node .github/scripts/check-contract-dependencies.mjs
       - run: node --test .github/scripts/npm-audit-report.test.mjs
 
   test:
@@ -41,6 +42,10 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: ${{ matrix.project }}/package-lock.json
+      - uses: foundry-rs/foundry-toolchain@50d5a8956f2e319df19e6b57539d7e2acb9f8c1e # v1.5.0
+        if: matrix.project == 'contracts'
+        with:
+          version: v1.7.1
       - run: npm ci --ignore-scripts --prefix ${{ matrix.project }}
       - run: npm test --prefix ${{ matrix.project }}
       - name: Build frontend for production

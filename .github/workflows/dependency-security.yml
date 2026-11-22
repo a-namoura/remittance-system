@@ -60,6 +60,8 @@ jobs:
           cache: npm
           cache-dependency-path: ${{ matrix.project }}/package-lock.json
       - run: npm ci --ignore-scripts --prefix ${{ matrix.project }}
+      - run: node .github/scripts/check-contract-dependencies.mjs
+        if: matrix.project == 'contracts'
       # Build, test, and deployment tools are part of the supply chain too.
       - run: node .github/scripts/check-npm-audit-gate.mjs --include-dev ${{ matrix.project }}
 

@@ -18,6 +18,9 @@ npm audit --include=dev
 npm test
 ```
 
+The contract tests require Foundry v1.7.1. CI and the release gate also reject
+Hardhat and legacy Zod in the contracts lockfile. See [contract tooling](../contracts/README.md).
+
 Also run `npm run build` and `npm run test:requirements` from `frontend`.
 Use compatible dependency updates first. When a fix needs a major version,
 upgrade dependent plugins together and rerun the tests. Never run
