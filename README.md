@@ -2,7 +2,7 @@
 
 Full-stack remittance application combining a React interface, an Express API, MongoDB persistence, and Solidity smart contracts. The codebase covers wallet-linked transfers, transaction tracking, and administration. Blockchain configuration targets **BNB Smart Chain Testnet**; this repository is not presented as a live financial service.
 
-**Stack:** React 19 · Vite · Tailwind CSS · Node.js · Express · MongoDB / Mongoose · Solidity · Hardhat · ethers.js
+**Stack:** React 19 · Vite · Tailwind CSS · Node.js · Express · MongoDB / Mongoose · Solidity · Foundry · ethers.js
 
 ## What the code implements
 
@@ -65,14 +65,16 @@ The Compose configuration exposes the frontend on port `5173` and the backend on
 
 ### Smart contracts (testnet)
 
+Install Foundry v1.7.1 before running the contract commands.
+
 ```bash
 cd contracts
-npm ci
-npx hardhat compile
-npx hardhat test
+npm ci --ignore-scripts
+forge build
+forge test
 ```
 
-For testnet deployment, configure `BSC_TESTNET_RPC_URL` and `BSC_TESTNET_PRIVATE_KEY` according to the [contracts README](contracts/README.md), then use the deployment script documented there. Review the contract release checklist before publishing artifacts. Do not use real funds for experimentation.
+For testnet deployment, follow the [contracts README](contracts/README.md) to configure the RPC URL and encrypted Foundry keystore. Review the contract release checklist before publishing artifacts. Do not use real funds for experimentation.
 
 ## Tests and project references
 
@@ -81,7 +83,7 @@ For testnet deployment, configure `BSC_TESTNET_RPC_URL` and `BSC_TESTNET_PRIVATE
 | Backend tests | `cd backend && npm test` |
 | Frontend tests | `cd frontend && npm test` |
 | End-to-end tests | `cd frontend && npm run test:e2e` |
-| Smart contract tests | `cd contracts && npx hardhat test` |
+| Smart contract tests | `cd contracts && forge test` |
 | Frontend documentation | [frontend/README.md](frontend/README.md) |
 | Smart contract documentation | [contracts/README.md](contracts/README.md) |
 | Threat model | [docs/threat-model.md](docs/threat-model.md) |
@@ -96,7 +98,7 @@ Tests and security documentation describe the repository's implementation and ve
 ```text
 frontend/      React UI, tests, and e2e tests
 backend/       Express API, MongoDB models, and background reconciliation
-contracts/     Solidity source, Hardhat tests, and deployment scripts
+contracts/     Solidity source, Foundry tests, and deployment scripts
 blockchain/    Shared contract ABI and deployment metadata
 docs/          Requirements, security, and operational documents
 screenshots/   Application screenshots

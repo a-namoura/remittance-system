@@ -5,9 +5,9 @@ Use this checklist before deploying or updating the `Remittance` contract artifa
 ## Contract Scope
 
 - Contract source: `contracts/contracts/Remittance.sol`
-- Hardhat configuration: `contracts/hardhat.config.ts`
-- Deployment script: `contracts/scripts/deploy-remittance.ts`
-- Contract tests: `contracts/test/Remittance.ts`
+- Foundry configuration: `contracts/foundry.toml`
+- Deployment procedure: `contracts/README.md`
+- Contract tests: `contracts/test/Remittance.t.sol`
 - Shared ABI: `blockchain/Remittance.abi.json`
 - Shared deployment metadata: `blockchain/deployment.json`
 
@@ -15,8 +15,8 @@ Use this checklist before deploying or updating the `Remittance` contract artifa
 
 - [ ] Contract source was reviewed for expected transfer behavior.
 - [ ] Contract source was reviewed to confirm it does not store passwords, email addresses, personal profile information, session tokens, password-reset tokens, or other off-chain account data.
-- [ ] Hardhat network configuration was reviewed before deployment.
-- [ ] Deployment script was reviewed before deployment.
+- [ ] The target RPC was verified to report BNB Smart Chain Testnet chain ID 97.
+- [ ] The deployment command, signer, and production compiler profile were reviewed before deployment.
 - [ ] Shared ABI and deployment metadata were reviewed before application release.
 - [ ] Reviewer name:
 - [ ] Review date:
@@ -28,8 +28,8 @@ Run from `contracts/` before deployment:
 
 ```bash
 npm ci
-npx hardhat compile
-npx hardhat test
+forge build
+forge test
 ```
 
 Expected `Remittance` test coverage:

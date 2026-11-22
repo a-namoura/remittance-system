@@ -3,7 +3,7 @@
 This is a traceability matrix, not a claim of exhaustive coverage. `Automated`
 means a repository test or CI control currently exercises the requirement;
 `Manual` requires release/reviewer evidence. Run backend tests with
-`npm test --prefix backend`; run contract tests with `npx hardhat test` from
+`npm test --prefix backend`; run contract tests with `forge test` from
 `contracts/`.
 
 | Area / threat | Control or expected result | Current coverage | Gap / next test |

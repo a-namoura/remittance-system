@@ -34,6 +34,7 @@ jobs:
             contracts/package-lock.json
       - name: Generate dependency inventory
         run: node .github/scripts/generate-dependency-inventory.mjs > dependency-inventory.json
+      - run: node .github/scripts/check-contract-dependencies.mjs
       - name: Validate approved exceptions
         run: node .github/scripts/check-security-exceptions.mjs
       - name: Install locked dependencies
@@ -41,10 +42,12 @@ jobs:
           npm ci --ignore-scripts --prefix backend
           npm ci --ignore-scripts --prefix frontend
           npm ci --ignore-scripts --prefix contracts
-      - name: Block unapproved high-risk production dependencies
-        run: node .github/scripts/check-npm-audit-gate.mjs backend frontend contracts
+      - name: Block unapproved high-risk supply-chain dependencies
+        run: node .github/scripts/check-npm-audit-gate.mjs --include-dev backend frontend contracts
       - name: Run required security regression tests
         run: npm test --prefix backend
+      - uses: foundry-rs/foundry-toolchain@50d5a8956f2e319df19e6b57539d7e2acb9f8c1e # v1.5.0
+        with:
+          version: v1.7.1
       - name: Run smart-contract security regression tests
-        run: npx hardhat test
-        working-directory: contracts
+        run: npm test --prefix contracts
